@@ -5,6 +5,7 @@ const path = require('path');
 const fs = require('fs');
 
 const app = express();
+app.set('trust proxy', 1); // derrière le proxy de l'hébergeur : req.ip = IP réelle du client
 
 // Ensure uploads directory exists
 const uploadsDir = path.join(__dirname, 'uploads');
