@@ -27,6 +27,7 @@ app.use('/api/categories', require('./routes/categoryRoutes'));
 app.use('/api/dishes', require('./routes/dishRoutes'));
 app.use('/api/orders', require('./routes/orderRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
+app.use('/api/contact', require('./routes/contactRoutes'));
 
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'OK', time: new Date() }));

@@ -6,9 +6,11 @@ const { sendMail } = require('../utils/mailer');
 
 // POST /api/auth/register
 const register = async (req, res) => {
-    const { name, email, password, phone, address } = req.body;
+    const { name, email, password, phone, address, accept_terms } = req.body;
     if (!name || !email || !password)
         return res.status(400).json({ message: 'Nom, email et mot de passe requis' });
+    if (accept_terms !== true)
+        return res.status(400).json({ message: 'Vous devez accepter les CGU et la politique de confidentialité' });
 
     try {
         const [existing] = await pool.query('SELECT id FROM restaurants WHERE email = ?', [email]);

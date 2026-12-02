@@ -104,6 +104,10 @@ export default function LoginPage() {
                         <Link to="/admin/forgot-password" style={{ color: '#f97316', textDecoration: 'none', fontWeight: 600, fontSize: '0.875rem' }}>
                             Mot de passe oublié ?
                         </Link>
+                        <p style={{ marginTop: 12, fontSize: '0.85rem', color: 'var(--color-muted)' }}>
+                            Pas encore de compte ?{' '}
+                            <Link to="/admin/register" style={{ color: '#f97316', textDecoration: 'none', fontWeight: 600 }}>Créer mon restaurant</Link>
+                        </p>
                     </div>
                 </div>
 

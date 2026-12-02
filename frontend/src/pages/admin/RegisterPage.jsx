@@ -13,13 +13,14 @@ const schema = z.object({
     password: z.string().min(6, 'Minimum 6 caractères'),
     phone: z.string().optional(),
     address: z.string().optional(),
+    accept_terms: z.boolean().refine((v) => v === true, 'Vous devez accepter les CGU et la politique de confidentialité'),
 });
 
 export default function RegisterPage() {
     const navigate = useNavigate();
     const login = useAuthStore((s) => s.login);
 
-    const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(schema) });
+    const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(schema), defaultValues: { accept_terms: false } });
 
     const mutation = useMutation({
         mutationFn: (data) => authService.register(data).then((r) => r.data),
@@ -59,6 +60,17 @@ export default function RegisterPage() {
                                 {errors[name] && <p style={{ color: '#ef4444', fontSize: '0.72rem', marginTop: 3 }}>{errors[name].message}</p>}
                             </div>
                         ))}
+
+                        <div>
+                            <label className="consent-label">
+                                <input type="checkbox" {...register('accept_terms')} />
+                                <span>
+                                    J'accepte les <Link to="/cgu" target="_blank">conditions générales d'utilisation</Link> et
+                                    la <Link to="/confidentialite" target="_blank">politique de confidentialité</Link>.
+                                </span>
+                            </label>
+                            {errors.accept_terms && <p style={{ color: '#ef4444', fontSize: '0.72rem', marginTop: 3 }}>{errors.accept_terms.message}</p>}
+                        </div>
 
                         {mutation.isError && (
                             <div style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 10, padding: '12px 16px', color: '#ef4444', fontSize: '0.85rem' }}>

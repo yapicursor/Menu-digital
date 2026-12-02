@@ -1,7 +1,15 @@
-import { ShoppingCart, ChefHat, Phone } from 'lucide-react';
+import { ShoppingCart, ChefHat } from 'lucide-react';
+import { Link, NavLink } from 'react-router-dom';
 import useCartStore from '../store/cartStore';
 import { useState } from 'react';
 import CartDrawer from '../components/client/CartDrawer';
+import SiteFooter from '../components/client/SiteFooter';
+
+const navLinks = [
+    { to: '/', label: 'Menu', end: true },
+    { to: '/a-propos', label: 'À propos' },
+    { to: '/contact', label: 'Contact' },
+];
 
 export default function ClientLayout({ children, restaurantId }) {
     const items = useCartStore((s) => s.items);
@@ -19,7 +27,7 @@ export default function ClientLayout({ children, restaurantId }) {
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             }}>
                 {/* Logo */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <Link to="/" aria-label="MenuDigital - Accueil" style={{ display: 'flex', alignItems: 'center', gap: 10, color: 'inherit', textDecoration: 'none' }}>
                     <div style={{
                         width: 38, height: 38, borderRadius: 10,
                         background: 'linear-gradient(135deg, #f97316, #ea580c)',
@@ -30,7 +38,16 @@ export default function ClientLayout({ children, restaurantId }) {
                     <span style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: '1.1rem' }}>
                         Menu<span className="gradient-text">Digital</span>
                     </span>
-                </div>
+                </Link>
+
+                {/* Navigation */}
+                <nav className="client-nav" aria-label="Navigation principale">
+                    {navLinks.map(({ to, label, end }) => (
+                        <NavLink key={to} to={to} end={end} className={({ isActive }) => `client-nav-link${isActive ? ' active' : ''}`}>
+                            {label}
+                        </NavLink>
+                    ))}
+                </nav>
 
                 {/* Cart button */}
                 <button
@@ -64,6 +81,8 @@ export default function ClientLayout({ children, restaurantId }) {
 
             {/* Content */}
             <main>{children}</main>
+
+            <SiteFooter />
 
             {/* Cart Drawer */}
             <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
