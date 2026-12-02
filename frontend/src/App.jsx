@@ -7,6 +7,13 @@ import CartPage from './pages/client/CartPage';
 import OrderStatusPage from './pages/client/OrderStatusPage';
 import DishDetailPage from './pages/client/DishDetailPage';
 
+// Pages Info
+import AboutPage from './pages/info/AboutPage';
+import ContactPage from './pages/info/ContactPage';
+import CguPage from './pages/info/CguPage';
+import PrivacyPage from './pages/info/PrivacyPage';
+import SitemapPage from './pages/info/SitemapPage';
+
 // Pages Admin
 import LoginPage from './pages/admin/LoginPage';
 import RegisterPage from './pages/admin/RegisterPage';
@@ -27,6 +34,13 @@ function App() {
       <Route path="/commander" element={<CartPage />} />
       <Route path="/commande/:id" element={<OrderStatusPage />} />
       <Route path="/plat/:id" element={<DishDetailPage />} />
+
+      {/* Info Routes */}
+      <Route path="/a-propos" element={<AboutPage />} />
+      <Route path="/contact" element={<ContactPage />} />
+      <Route path="/cgu" element={<CguPage />} />
+      <Route path="/confidentialite" element={<PrivacyPage />} />
+      <Route path="/plan-du-site" element={<SitemapPage />} />
 
       {/* Admin Routes */}
       <Route path="/admin/login" element={<LoginPage />} />
