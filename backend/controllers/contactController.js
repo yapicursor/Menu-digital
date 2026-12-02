@@ -5,7 +5,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // POST /api/contact
-const sendContactMessage = (req, res) => {
+const sendContactMessage = async (req, res) => {
     const { name, email, subject, message, consent } = req.body || {};
 
     if (!name || !email || !message)
@@ -19,19 +19,22 @@ const sendContactMessage = (req, res) => {
 
     const to = process.env.CONTACT_EMAIL || process.env.MAIL_FROM || process.env.SMTP_USER;
 
-    res.json({ success: true });
-
-    if (!to) return;
-    sendMail({
-        to,
-        subject: `[Contact] ${subject || 'Nouveau message'} — ${name}`,
-        text: `De : ${name} <${email}>\n\n${message}`,
-        html: `<div style="font-family:Arial,sans-serif">
+    try {
+        await sendMail({
+            to,
+            subject: `[Contact] ${subject || 'Nouveau message'} — ${name}`,
+            text: `De : ${name} <${email}>\n\n${message}`,
+            html: `<div style="font-family:Arial,sans-serif">
                 <p><strong>De :</strong> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>
                 <p><strong>Sujet :</strong> ${escapeHtml(subject || '—')}</p>
                 <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
                </div>`,
-    }).catch((err) => console.error('sendContactMessage error:', err));
+        });
+        res.json({ success: true });
+    } catch (err) {
+        console.error('sendContactMessage error:', err.message);
+        res.status(503).json({ message: "Le message n'a pas pu être envoyé. Réessayez plus tard ou écrivez-nous directement par email." });
+    }
 };
 
 module.exports = { sendContactMessage };
